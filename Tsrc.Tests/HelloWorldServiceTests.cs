@@ -1,12 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Tsrc.Application;
 
 namespace Tsrc.Tests;
-
-public sealed class HelloWorldService
-{
-    public string GetMessage()
-        => "Hello, World!";
-}
 
 public sealed class HelloWorldServiceTests
 {
@@ -16,8 +11,8 @@ public sealed class HelloWorldServiceTests
         // Create new service collection (DI container)
         var services = new ServiceCollection();
 
-        // Register the HelloWorldService
-        services.AddTransient<HelloWorldService>();
+        // Register the Application project
+        services.AddApplication();
 
         // Build service provider
         var serviceProvider = services.BuildServiceProvider();
