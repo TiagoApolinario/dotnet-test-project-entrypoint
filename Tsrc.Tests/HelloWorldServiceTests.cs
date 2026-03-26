@@ -27,4 +27,12 @@ public sealed class HelloWorldServiceTests
         // Assert result
         Assert.Equal("Hello, World!", result);
     }
+
+    [Fact]
+    public async Task Test_Db_Initialization()
+    {
+        var db = new DbTestsContainer();
+        var connectionString = await db.StartAsync();
+        Assert.NotNull(connectionString);
+    }
 }
