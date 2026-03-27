@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Tsrc.Application.Domain;
 
-namespace Tsrc.Application.Infrastructure;
+namespace Tsrc.Application.Infrastructure.Persistence;
 
 internal sealed class StaffMemberEfConfig
     : IEntityTypeConfiguration<StaffMember>

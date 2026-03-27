@@ -2,7 +2,7 @@ using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 using Tsrc.Application.Domain;
 
-namespace Tsrc.Application.Infrastructure;
+namespace Tsrc.Application.Infrastructure.Persistence;
 
 public class AppDbContext(
     DbContextOptions<AppDbContext> options)
