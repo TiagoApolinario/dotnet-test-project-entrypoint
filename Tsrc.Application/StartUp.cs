@@ -17,6 +17,8 @@ public static class StartUp
     {
         services
             .AddScoped<IRequestHandler<AddStaffMemberCommand, Guid>, AddStaffMemberCommandHandler>()
+            .AddScoped<IRequestHandler<GetStaffMemberQuery, StaffMemberQueryResponseDto?>,
+                GetStaffMemberQueryHandler>() // NEW
             .AddDbContext<AppDbContext>(options => { options.UseNpgsql(configuration.ConnectionString); });
 
         return services;
