@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Tsrc.Application.Common;
+using Tsrc.Application.Features;
 using Tsrc.Application.Infrastructure.Persistence;
 
 namespace Tsrc.Application;
@@ -14,6 +16,7 @@ public static class StartUp
         ApplicationConfiguration configuration)
     {
         services
+            .AddScoped<IRequestHandler<AddStaffMemberCommand, Guid>, AddStaffMemberCommandHandler>()
             .AddDbContext<AppDbContext>(options => { options.UseNpgsql(configuration.ConnectionString); });
 
         return services;
